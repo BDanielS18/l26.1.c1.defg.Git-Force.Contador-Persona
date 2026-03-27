@@ -1,14 +1,12 @@
 /*
   EL PROBLEMA A RESOLVER:
-Sea el nombre, la edad y el sexo de varias personas (F-M). Se necesita un programa que lea estos datos
+Sea el nombre y el sexo de varias personas (F-M). Se necesita un programa que lea estos datos
 y reporte al final la cantidad de hombres y la cantidad de mujeres procesadas.
 Se tienen las siguientes personas: Luisa, Ana, José, Carmen, Rosa, José, María, Luz, 
 Rafael, Liz, Marcos y Leo; la salida requerida presenta el siguiente formato:
 Cantidad de personas: 12
 Cantidad de hombres: 5
 Cantidad de mujeres: 7
-  NUEVO REQUERIMIENTO: 
-Se requiere que el programa indique cuál es el sexo con mayor edad.
  */
 
 // =========================================
@@ -43,7 +41,7 @@ export default class Cl_cRegistro {
         this.mRegistro.procesarPersona(p);
 
         // B) Le dice a la Pantalla Principal: "Escribe ahí los datos de esta persona que acaba de entrar".
-        this.vRegistro.reportar({ nombre: p.nombre, sexo: p.sexo, edad: p.edad, peso: p.peso });
+        this.vRegistro.reportar({ nombre: p.nombre, sexo: p.sexo });
 
         // C) Le pide al Contador Matemático los números finales y le dice a la Pantalla Principal que los muestre en el cuadro azul.
         this.vRegistro.mostrarTotales(
@@ -56,14 +54,8 @@ export default class Cl_cRegistro {
           // "Oye contador, ¿cuántos hombres?"
           this.mRegistro.totalHombres,
 
-          // "Oye contador, ¿qué edad tiene el mayor?"
-          this.mRegistro.edadMayor,
-
-          // "Oye contador, ¿de qué sexo es?"
-          this.mRegistro.sexoMayor,
-
-          // "Oye contador, ¿cuántos hombres?"
-          this.mRegistro.promedioPesos(),
+          // "Oye contador, ¿qué porcentaje de hombres hay?"
+          this.mRegistro.porcentajeHombres(),
         );
       }
     });

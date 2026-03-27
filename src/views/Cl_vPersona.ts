@@ -12,8 +12,6 @@ export default class Cl_vPersona implements I_vPersona {
   // Aquí declaramos las variables que representarán a cada elemento de la pantalla
   private inNombre: HTMLInputElement;
   private inSexo: HTMLSelectElement;
-  private inEdad: HTMLInputElement;
-  private inPeso: HTMLInputElement;
   private btCancelar: HTMLButtonElement;
   private btAceptar: HTMLButtonElement;
   private modal: any;
@@ -26,12 +24,6 @@ export default class Cl_vPersona implements I_vPersona {
 
     // Busca la lista desplegable del sexo
     this.inSexo = document.getElementById("persona_inSexo") as HTMLSelectElement;
-
-    // Busca la cajita donde escriben la edad
-    this.inEdad = document.getElementById("persona_inEdad") as HTMLInputElement;
-
-    // Busca la cajita donde escriben el peso
-    this.inPeso = document.getElementById("persona_inPeso") as HTMLInputElement;
 
     // Busca el botón gris de cancelar
     this.btCancelar = document.getElementById("persona_btCancelar") as HTMLButtonElement;
@@ -63,21 +55,6 @@ export default class Cl_vPersona implements I_vPersona {
   }
   set sexo(sexo: string) {
     this.inSexo.value = sexo;
-  }
-
-  // Y lo mismo para la edad. Nota que al leer (get) lo convertimos en un número (parseInt)
-  set edad(edad: number) {
-    this.inEdad.value = `${edad}`;
-  }
-  get edad(): number {
-    return parseInt(this.inEdad.value);
-  }
-
-  set peso(peso: number) {
-    this.inPeso.value = `${peso}`;
-  }
-  get peso(): number {
-    return parseInt(this.inPeso.value);
   }
 
   // =========================================

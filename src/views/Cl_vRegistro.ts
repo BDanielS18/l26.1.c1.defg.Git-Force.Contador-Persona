@@ -9,15 +9,13 @@ export default class Cl_vRegistro implements I_vRegistro {
   // Estas son las "etiquetas" o espacios en blanco de la pantalla donde escribiremos los resultados
   private lblNombre: HTMLInputElement;
   private lblSexo: HTMLInputElement;
-  private lblEdad: HTMLInputElement;
-  private lblPeso: HTMLInputElement;
-  
+
   // Este es el botón azul que dice "Nueva Persona"
   private btNuevaPersona: HTMLButtonElement;
-  
+
   // "vista" es la sección completa de la pantalla principal
   private vista: HTMLElement | null;
-  
+
   // "salida" es el cuadro azul grandote donde ponemos los totales finales
   private salida: HTMLElement;
 
@@ -25,18 +23,16 @@ export default class Cl_vRegistro implements I_vRegistro {
   constructor() {
     // Busca la sección completa
     this.vista = document.getElementById("body");
-    
+
     // Busca el cuadro azul de resultados
     this.salida = document.getElementById("salida") as HTMLElement;
-    
+
     // Busca el botón "Nueva Persona"
     this.btNuevaPersona = document.getElementById("body_btNuevaPersona") as HTMLButtonElement;
-    
+
     // Busca los espacios vacíos donde pondremos los datos de la última persona ingresada
     this.lblNombre = document.getElementById("body_lblNombre") as HTMLInputElement;
     this.lblSexo = document.getElementById("body_lblSexo") as HTMLInputElement;
-    this.lblEdad = document.getElementById("body_lblEdad") as HTMLInputElement;
-    this.lblPeso = document.getElementById("body_lblPeso") as HTMLInputElement;
   }
 
   // =========================================
@@ -48,8 +44,6 @@ export default class Cl_vRegistro implements I_vRegistro {
     // La vista va al HTML y cambia el texto interior (innerHTML) por los datos nuevos
     this.lblNombre!.innerHTML = `${nombre}`;
     this.lblSexo!.innerHTML = `${sexo}`;
-    this.lblEdad!.innerHTML = `${edad}`;
-    this.lblPeso!.innerHTML = `${peso}`;
   }
 
   // Para mostrar la pantalla principal
@@ -57,7 +51,7 @@ export default class Cl_vRegistro implements I_vRegistro {
     if (this.vista === null) return;
     this.vista.hidden = false;
   }
-  
+
   // Para esconder la pantalla principal
   ocultar(): void {
     if (this.vista === null) return;
@@ -65,21 +59,18 @@ export default class Cl_vRegistro implements I_vRegistro {
   }
 
   // Cuando el Jefe le dice: "¡Oye pantalla, actualiza todos los números del cuadro azul!"
-  mostrarTotales(totalPersonas: number, totalMujeres: number, totalHombres: number, edadMayor: number,
-    sexoMayor: string, promedioPesos: number): void {
-      
+  mostrarTotales(totalPersonas: number, totalMujeres: number, totalHombres: number, porcHombres: number,): void {
+
     // Cambia el texto de adentro del cuadro azul (salida) por este mensaje con los resultados matemáticos
     this.salida.innerHTML = `
       Total de personas: ${totalPersonas} <br>
       Mujeres: ${totalMujeres} <br>
       Hombres: ${totalHombres} <br>
-      Persona con Mayor Edad: ${edadMayor} <br>
-      Sexo de Persona con Mayor Edad: ${sexoMayor}<br>
-      Promedio de Peso: ${promedioPesos}
+      Porcentaje de hombres: ${porcHombres}%
     `;
   }
 
   onNuevaPersona(callback: () => void): void {
-      this.btNuevaPersona.onclick = callback;
+    this.btNuevaPersona.onclick = callback;
   }
 }

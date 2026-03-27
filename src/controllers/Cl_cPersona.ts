@@ -35,8 +35,6 @@ export default class Cl_cPersona {
     this.callback(new Cl_mPersona({ 
         nombre: this.vista.nombre, 
         sexo: this.vista.sexo, 
-        edad: this.vista.edad,
-        peso: this.vista.peso 
     }));
     this.vista.ocultar();
   }
